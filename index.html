@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Tareas</title>
+</head>
+<body>
+
+    <h1>Mi gestor de tareas</h1>
+
+    <input type="text" id="tareaInput" placeholder="Escribe una tarea">
+    <button onclick="agregarTarea()">Agregar</button>
+
+    <ul id="listaTareas"></ul>
+
+    <script>
+        function agregarTarea() {
+            const input = document.getElementById("tareaInput");
+            const tarea = input.value;
+
+            if (tarea === "") return;
+
+            const li = document.createElement("li");
+            li.textContent = tarea;
+
+            document.getElementById("listaTareas").appendChild(li);
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
